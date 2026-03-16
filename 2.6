@@ -1,0 +1,362 @@
+//Rectangle.h
+#pragma once
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// клас-контейнер Rectangle (прямокутник)
+class Rectangle
+{
+private:
+
+    // статична змінна для підрахунку кількості об'єктів Rectangle
+    static int counter;
+
+public:
+
+    // вкладений клас Pair (пара чисел – сторони прямокутника)
+    class Pair
+    {
+    private:
+
+        // перше число (довжина сторони)
+        double first;
+
+        // друге число (ширина сторони)
+        double second;
+
+        // лічильник об'єктів Pair
+        static int counter;
+
+    public:
+
+        // методи доступу до полів
+        double getFirst() const { return first; }
+        double getSecond() const { return second; }
+
+        // методи зміни значень полів
+        void setFirst(double f) { first = f; }
+        void setSecond(double s) { second = s; }
+
+        // конструктор без параметрів
+        Pair();
+
+        // конструктор ініціалізації
+        Pair(double f, double s);
+
+        // конструктор копіювання
+        Pair(const Pair& p);
+
+        // деструктор
+        ~Pair();
+
+        // перевантаження оператора присвоєння
+        Pair& operator=(const Pair& p);
+
+        // перевантаження оператора виведення
+        friend ostream& operator<<(ostream& out, const Pair& p);
+
+        // перевантаження оператора введення
+        friend istream& operator>>(istream& in, Pair& p);
+
+        // оператор перетворення об'єкта у рядок
+        operator string() const;
+
+        // префіксний інкремент (збільшує обидві сторони)
+        Pair& operator++();
+
+        // постфіксний інкремент
+        Pair operator++(int);
+
+        // префіксний декремент
+        Pair& operator--();
+
+        // постфіксний декремент
+        Pair operator--(int);
+
+        // метод обчислення добутку чисел
+        double product() const;
+
+        // метод отримання кількості об'єктів Pair
+        static int getCounter();
+    };
+
+    // поле класу Rectangle – сторони прямокутника
+    Pair sides;
+
+public:
+
+    // конструктор ініціалізації
+    Rectangle(double a = 0, double b = 0);
+
+    // конструктор копіювання
+    Rectangle(const Rectangle& r);
+
+    // деструктор
+    ~Rectangle();
+
+    // оператор присвоєння
+    Rectangle& operator=(const Rectangle& r);
+
+    // оператор виведення
+    friend ostream& operator<<(ostream& out, const Rectangle& r);
+
+    // оператор введення
+    friend istream& operator>>(istream& in, Rectangle& r);
+
+    // оператор перетворення у рядок
+    operator string() const;
+
+    // префіксний інкремент
+    Rectangle& operator++();
+
+    // постфіксний інкремент
+    Rectangle operator++(int);
+
+    // префіксний декремент
+    Rectangle& operator--();
+
+    // постфіксний декремент
+    Rectangle operator--(int);
+
+    // метод обчислення периметра прямокутника
+    double perimeter() const;
+
+    // метод обчислення площі
+    double area() const;
+
+    // отримання кількості об'єктів Rectangle
+    static int getCounter();
+};
+//Rectangle.cpp
+#include "Rectangle.h"
+#include <sstream>
+
+// ініціалізація лічильників об'єктів
+int Rectangle::counter = 0;
+int Rectangle::Pair::counter = 0;
+
+// реалізація класу Pair
+
+// конструктор без параметрів
+Rectangle::Pair::Pair()
+{
+    first = 0;
+    second = 0;
+    counter++; // збільшення лічильника
+}
+
+// конструктор ініціалізації
+Rectangle::Pair::Pair(double f, double s)
+{
+    first = f;
+    second = s;
+    counter++;
+}
+
+// конструктор копіювання
+Rectangle::Pair::Pair(const Pair& p)
+{
+    first = p.first;
+    second = p.second;
+    counter++;
+}
+
+// деструктор
+Rectangle::Pair::~Pair()
+{
+    counter--; // зменшення лічильника
+}
+
+// оператор присвоєння
+Rectangle::Pair& Rectangle::Pair::operator=(const Pair& p)
+{
+    first = p.first;
+    second = p.second;
+    return *this;
+}
+
+// оператор виведення
+ostream& operator<<(ostream& out, const Rectangle::Pair& p)
+{
+    out << "first = " << p.first << endl;
+    out << "second = " << p.second << endl;
+    return out;
+}
+
+// оператор введення
+istream& operator>>(istream& in, Rectangle::Pair& p)
+{
+    cout << "first = ";
+    in >> p.first;
+
+    cout << "second = ";
+    in >> p.second;
+
+    return in;
+}
+
+// перетворення об'єкта у рядок
+Rectangle::Pair::operator string() const
+{
+    stringstream ss;
+
+    ss << "first = " << first << endl;
+    ss << "second = " << second << endl;
+
+    return ss.str();
+}
+
+// префіксний інкремент
+Rectangle::Pair& Rectangle::Pair::operator++()
+{
+    first++;
+    second++;
+    return *this;
+}
+
+// постфіксний інкремент
+Rectangle::Pair Rectangle::Pair::operator++(int)
+{
+    Pair t(*this);
+
+    first++;
+    second++;
+
+    return t;
+}
+
+// префіксний декремент
+Rectangle::Pair& Rectangle::Pair::operator--()
+{
+    first--;
+    second--;
+    return *this;
+}
+
+// постфіксний декремент
+Rectangle::Pair Rectangle::Pair::operator--(int)
+{
+    Pair t(*this);
+
+    first--;
+    second--;
+
+    return t;
+}
+
+// обчислення добутку чисел
+double Rectangle::Pair::product() const
+{
+    return first * second;
+}
+
+// повернення кількості об'єктів Pair
+int Rectangle::Pair::getCounter()
+{
+    return counter;
+}
+
+// реалізація класу Rectangle
+
+// конструктор ініціалізації
+Rectangle::Rectangle(double a, double b) : sides(a, b)
+{
+    counter++;
+}
+
+// конструктор копіювання
+Rectangle::Rectangle(const Rectangle& r)
+{
+    sides = r.sides;
+    counter++;
+}
+
+// деструктор
+Rectangle::~Rectangle()
+{
+    counter--;
+}
+
+// оператор присвоєння
+Rectangle& Rectangle::operator=(const Rectangle& r)
+{
+    sides = r.sides;
+    return *this;
+}
+
+// оператор виведення
+ostream& operator<<(ostream& out, const Rectangle& r)
+{
+    out << "Sides:" << endl;
+    out << r.sides;
+
+    out << "Perimeter = " << r.perimeter() << endl;
+    out << "Area = " << r.area() << endl;
+
+    return out;
+}
+
+// обчислення периметра
+double Rectangle::perimeter() const
+{
+    return 2 * (sides.getFirst() + sides.getSecond());
+}
+
+// обчислення площі
+double Rectangle::area() const
+{
+    return sides.getFirst() * sides.getSecond();
+}
+
+// отримання кількості об'єктів Rectangle
+int Rectangle::getCounter()
+{
+    return counter;
+}
+//main.cpp
+#include "Rectangle.h"
+
+using namespace std;
+
+int main()
+{
+    // створення об'єкта класу Rectangle за допомогою конструктора без параметрів
+    Rectangle r1;
+
+    // виведення кількості створених об'єктів класу Rectangle
+    cout << "Rectangle : " << Rectangle::getCounter() << endl;
+
+    // виведення кількості об'єктів вкладеного класу Pair
+    cout << "Rectangle::Pair : " << Rectangle::Pair::getCounter() << endl;
+
+    // створення об'єкта вкладеного класу Pair
+    Rectangle::Pair p1;
+
+    // перевірка збільшення лічильника об'єктів Pair
+    cout << "Rectangle::Pair +1 : " << Rectangle::Pair::getCounter() << endl;
+
+    {
+        // створення локального об'єкта прямокутника
+        Rectangle r2(5, 4);
+
+        // перевірка лічильників у локальній області
+        cout << "Rectangle local : " << Rectangle::getCounter() << endl;
+        cout << "Rectangle::Pair local : " << Rectangle::Pair::getCounter() << endl;
+
+        // створення ще одного об'єкта Pair
+        Rectangle::Pair p2(3, 6);
+
+        cout << "Rectangle::Pair local +1 : " << Rectangle::Pair::getCounter() << endl;
+
+        // виведення інформації про прямокутник (використання перевантаженого оператора <<)
+        cout << r2 << endl;
+    }
+
+    // після виходу з блоку локальні об'єкти знищуються
+    cout << "Rectangle : " << Rectangle::getCounter() << endl;
+    cout << "Rectangle::Pair : " << Rectangle::Pair::getCounter() << endl;
+
+    return 0;
+}
